@@ -5,14 +5,14 @@
 <title>Jake E. Torres</title>
 <meta name="description" content="Jake E. Torres, mechanical engineering student at Loyola Marymount University, Class of 2027. Projects, resume and contact.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#060506;--ink:#fff;--dim:#b3b1b8;--red:#ff4f4a;--fill:#1d1b1d;--floor:#121113;--line:#333238;--panel:linear-gradient(#1b1b1f,#121215);--edge:inset 0 1px #ffffff1f,inset 0 0 0 1px #ffffff14}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.6 Outfit,"Century Gothic","Segoe UI",Arial,sans-serif;overflow-x:clip}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);letter-spacing:.02em;font:400 17px/1.6 Quantico,"Century Gothic","Segoe UI",Arial,sans-serif;overflow-x:clip}
 main{flex:1}h1,h2,h3,p,figure{margin:0}
-h1,h2,h3,.brand{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1,h2,h3,.brand{font-weight:700;letter-spacing:.01em;line-height:1.08;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:20px}
 a{color:inherit}[hidden]{display:none!important}
 :focus-visible{outline:3px solid #fff;outline-offset:4px}h1:focus{outline:0}
@@ -39,6 +39,7 @@ header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .brand{font-size:21px}nav{display:flex;gap:clamp(18px,3vw,36px);font-weight:500}
 nav a:hover,nav a[aria-current]{box-shadow:inset 0 -3px var(--red)}
+@media(max-width:620px){nav{gap:12px;font-size:14px;letter-spacing:0}.brand{font-size:19px}}
 </style>
 <header><div class="in">
   <a class="brand" href="#home" aria-label="Jake E. Torres, home">JET</a>
@@ -70,7 +71,7 @@ nav a:hover,nav a[aria-current]{box-shadow:inset 0 -3px var(--red)}
 #jet3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}#jet3d.on{opacity:1}html:not(.no3d) .jet,html.no3d #jet3d{display:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 62% at 12% 92%,#070708d9,transparent)}.hero .stage{z-index:2}
 .stage{position:absolute;inset:auto 0 clamp(26px,3.2vw,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(22px,5vw,76px)}
-.name h1{font-size:clamp(46px,7.4vw,100px);line-height:1;font-weight:700;letter-spacing:-.025em;text-wrap:wrap}
+.name h1{font-size:clamp(46px,7.4vw,100px);line-height:1;font-weight:700;letter-spacing:.01em;text-wrap:wrap}
 .name p{color:var(--red);font-size:clamp(18px,1.7vw,22px);font-weight:500;margin-top:10px}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;text-decoration:none;font-weight:600;background:#c9252b;color:#fff}.go a+a{background:#0b0b0dcc;color:#fff;box-shadow:inset 0 0 0 1px #ffffff59}.go a:hover{background:#a91c22}.go a+a:hover{background:#0b0b0d;box-shadow:inset 0 0 0 1px #fff}
 .about-b{background:radial-gradient(50% 48% at 72% 50%,#e1e0db0a,transparent),linear-gradient(#080708,var(--bg) 60%)}
