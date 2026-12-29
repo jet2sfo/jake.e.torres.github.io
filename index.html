@@ -145,6 +145,7 @@ a.way{display:block;text-decoration:none}a.way:hover{border-color:#ff4f4a}
 <style>
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:32px}
 .way{background:var(--panel);border:1px solid #b3262d;border-radius:20px;padding:clamp(24px,4vw,44px)}
+.way img{display:block;height:64px;width:64px;object-fit:contain;margin-bottom:22px}
 .way p{color:var(--dim);margin-top:10px;overflow-wrap:anywhere;font-size:16px;font-weight:400}
 .ty{text-align:center;background:linear-gradient(#161517,#0a090a)}.ty p{margin-top:10px;color:var(--dim);font-size:16px;font-weight:400}
 @media(max-width:620px){.ways{grid-template-columns:minmax(0,1fr)}}
@@ -352,7 +353,7 @@ const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}">`;
 addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;console.warn('Image not found:',t.getAttribute('src'));const l=t.closest('.shots a');if(l)return l.remove();const b=t.parentElement;t.remove();if(b.matches('.blank')){b.classList.remove('logo');b.textContent='Image'}},true);
 if(site.photo)$('photo').innerHTML=img(site.photo,'Jake E. Torres');
 if(site.resume)$('cv').innerHTML=`<a class="sheet blank" href="${esc(site.resume)}" target="_blank" rel="noopener" aria-label="Open resume PDF"><span>Open resume</span><iframe src="${esc(site.resume)}#toolbar=0&navpanes=0&view=FitH" title="First page of resume" tabindex="-1" loading="lazy"></iframe></a>`;
-$('ways').innerHTML=[['LinkedIn',site.linkedin,site.linkedin],['Email',site.email,'mailto:'+site.email],['LMU email',site.schoolEmail,'mailto:'+site.schoolEmail]].map(([n,v,h])=>v?`<a class="way" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><h2>${n}</h2><p>${esc(v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</p></a>`:`<div class="way"><h2>${n}</h2><p>Coming soon</p></div>`).join('');
+$('ways').innerHTML=[['LinkedIn',site.linkedin,site.linkedin,'icon_linkedin.svg'],['Gmail',site.email,'mailto:'+site.email,'icon_gmail.svg'],['Outlook',site.schoolEmail,'mailto:'+site.schoolEmail,'icon_outlook.svg']].map(([n,v,h,ic])=>v?`<a class="way" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><img src="${ic}" alt=""><h2>${n}</h2><p>${esc(v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</p></a>`:`<div class="way"><h2>${n}</h2><p>Coming soon</p></div>`).join('');
 $('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
 $('roles').innerHTML=roles.map(o=>`<article class="role job"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}${o.points.length?`<ul>${o.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div><div class="blank${o.logo?' logo':''}">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div></article>`).join('');
 const show=first=>{
