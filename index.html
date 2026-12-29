@@ -26,7 +26,6 @@ a{color:inherit}[hidden]{display:none!important}
 .coursework{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}.coursework .panel h3{font-size:clamp(20px,1.9vw,24px)}#v-experience .coursework li{font-size:17px;padding:9px 0}
 .card .blank.full{background:#0a0a0c}.card .blank.full>img{object-fit:cover!important;padding:0!important}.top .blank.full{aspect-ratio:auto!important;min-height:0!important;height:auto!important;align-self:center}.top .blank.full>img{position:static;height:auto}
 @media(max-width:620px){.card .blank.full>img{object-fit:contain!important;background:transparent!important}}
-@media(min-width:621px){.card[href="#fsae-chassis"]{height:auto}.card[href="#fsae-chassis"] .blank.full{aspect-ratio:964/648;height:auto}}
 .core{grid-column:1/-1}
 @media(min-width:901px){#v-experience .core ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,52px)}#v-experience .core li:nth-child(7n+1){border-top:0}}
 @media(max-width:900px){.coursework{grid-template-columns:1fr 1fr}}@media(max-width:620px){.coursework{grid-template-columns:minmax(0,1fr)}}
@@ -215,7 +214,7 @@ const projects=[
   {
     id:'fsae-chassis',
     name:'FSAE Chassis Design & Fabrication',
-    cover:'fsae_chassis_full.jpg',        // main picture, for example 'my_photo.png'
+    cover:'fsae_chassis_frame.jpg',        // main picture, for example 'my_photo.png'
     images:[],        // more pictures, for example ['photo2.png','photo3.png']
     video:'',        // for example 'my_video.mp4'
     page:'',        // link to an older write-up, if there is one
