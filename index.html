@@ -27,6 +27,13 @@ a{color:inherit}[hidden]{display:none!important}
 .card .blank.full{background:#0a0a0c}.card .blank.full>img{object-fit:cover!important;padding:0!important}.top .blank.full{aspect-ratio:auto!important;min-height:0!important;height:auto!important;align-self:center}.top .blank.full>img{position:static;height:auto}
 @media(max-width:620px){.card .blank.full>img{object-fit:contain!important;background:transparent!important}}
 .core{grid-column:1/-1}
+.card .blank{overflow:hidden}.card .blank>img{filter:grayscale(.6) brightness(.66) contrast(1.08);transition:filter .4s ease,transform .6s ease}
+.card[href="#drone-basketball"]:not(:hover,:focus-visible,.lit) .blank>img{filter:grayscale(.4) brightness(1.15)}
+.card:hover .blank>img,.card:focus-visible .blank>img,.card.lit .blank>img{filter:none}@media(hover:hover){.card:hover .blank>img{transform:scale(1.025)}}
+.scan{position:fixed;inset:0 auto 0 0;width:3px;z-index:50;pointer-events:none;opacity:0;background:linear-gradient(transparent,#ff4f4a 12%,#fff 50%,#ff4f4a 88%,transparent);box-shadow:0 0 22px 5px #ff2f2f99}
+.scan::before{content:"";position:absolute;inset:0 3px 0 auto;width:140px;background:linear-gradient(90deg,transparent,#ff2f2f2e)}
+.scan.go{animation:scan .46s cubic-bezier(.45,.05,.35,1)}.wipe{animation:wipe .46s cubic-bezier(.45,.05,.35,1)}
+@keyframes scan{0%{transform:translateX(0);opacity:1}90%{opacity:1}100%{transform:translateX(100vw);opacity:0}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(min-width:901px){#v-experience .core ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,52px)}#v-experience .core li:nth-child(7n+1){border-top:0}}
 @media(max-width:900px){.coursework{grid-template-columns:1fr 1fr}}@media(max-width:620px){.coursework{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.skills{grid-template-columns:1fr 1fr!important}.skills>img{grid-column:1/-1;height:auto!important;aspect-ratio:4/3!important}#v-experience .certs ul{grid-template-columns:minmax(0,1fr)}}
@@ -178,6 +185,7 @@ footer{font-size:15px;color:var(--dim);padding-block:20px}
   <div class="ty pad"><div class="in"><h2>Thank you</h2><p>Thanks for taking the time to look through my work.</p></div></div>
 </section>
 </main>
+<div class="scan" aria-hidden="true"></div>
 <footer><div class="in">Jake E. Torres, Mechanical Engineer</div></footer>
 
 <script>
@@ -399,6 +407,11 @@ const photo=p=>/\.jpe?g$/i.test(p.cover)?' photo full':'';
 $('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank${photo(p)}">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
 const shot=o=>`<div class="blank${o.logo?' logo':' photo'}${o.full?' full':''}">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div>`;
 $('roles').innerHTML=roles.map(o=>`<a class="role job" href="#${o.id}"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}<span class="open">Read more</span></div>${shot(o)}</a>`).join('');
+// Red scan line that sweeps across when the page changes.
+let lastPage;const scan=document.querySelector('.scan');
+const sweep=el=>{for(const [x,c] of [[scan,'go'],[el,'wipe']]){x.classList.remove(c);void x.offsetWidth;x.classList.add(c);x.addEventListener('animationend',ev=>{if(ev.target===x)x.classList.remove(c)})}};
+// On touch screens there is no hover, so the project in the middle of the screen shows full color.
+if(matchMedia('(hover:none)').matches){const io=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('lit',x.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});document.querySelectorAll('.card').forEach(c=>io.observe(c))}
 const show=first=>{
   const k=location.hash.slice(1),i=projects.findIndex(p=>p.id===k),e=roles.findIndex(o=>o.id===k),v=i>=0||e>=0?'project':['experience','projects','contact'].includes(k)?k:'home';
   if(i>=0){const p=projects[i],n=projects[(i+1)%projects.length],facts=Object.entries(p.facts),steps=p.sections||Object.entries(p.steps),tba=v=>Array.isArray(v)?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>'+(v?esc(v):'<span class="tba">To be added</span>')+'</p>',one=v=>v?esc(v):'<span class="tba">To be added</span>';
@@ -414,6 +427,7 @@ const show=first=>{
   document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.id!=='v-'+v);
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(e>=0?'experience':v==='project'?'projects':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(first!==true){scrollTo(0,0);$('v-'+v).querySelector('h1').focus({preventScroll:true})}
+  const page=v==='project'?k:v;if(first!==true&&page!==lastPage)sweep($('v-'+v));lastPage=page;
   if(k==='resume')$('resume').scrollIntoView();
 };
 addEventListener('hashchange',show);show(true);
