@@ -24,6 +24,8 @@ a{color:inherit}[hidden]{display:none!important}
 .panel{border:1px solid #c5302e;border-radius:18px;background:linear-gradient(#1c1c21,#121215);padding:clamp(20px,2.4vw,32px)}.panel h3{color:#ff5a55;font-size:clamp(22px,2.2vw,28px);margin:0}#v-experience .panel ul{margin-top:12px}#v-experience .panel li{padding:11px 0;border-top:1px solid #ffffff17;color:#fff;font-size:18px;line-height:1.35}#v-experience .panel li:first-child{border-top:0}#v-experience .panel li::before,#v-experience .certs li::before{content:none}
 #v-experience .certs ul{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:20px}#v-experience .certs li{display:flex;align-items:center;gap:22px;padding:22px;border:1px solid #c5302e;border-radius:18px;background:linear-gradient(#1c1c21,#121215)}.mark{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:14px;background:#fff}.mark img{width:52px;height:52px;object-fit:contain}.mark svg{width:54px;height:54px;fill:none;stroke:#c8201d;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.certs h3{font-size:clamp(19px,1.9vw,23px);margin:0;line-height:1.25;color:#fff}.certs p{margin:4px 0 0;color:#c4c3ca}.certs .org{color:#ff5a55;margin-top:6px}
 .coursework{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}.coursework .panel h3{font-size:clamp(20px,1.9vw,24px)}#v-experience .coursework li{font-size:17px;padding:9px 0}
+.card .blank.full{background:#0a0a0c}.card .blank.full>img{object-fit:cover!important;padding:0!important}.top .blank.full{aspect-ratio:auto!important;min-height:0!important;height:auto!important;align-self:center}.top .blank.full>img{position:static;height:auto}
+@media(max-width:620px){.card .blank.full>img{object-fit:contain!important;background:transparent!important}}
 .core{grid-column:1/-1}
 @media(min-width:901px){#v-experience .core ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,52px)}#v-experience .core li:nth-child(7n+1){border-top:0}}
 @media(max-width:900px){.coursework{grid-template-columns:1fr 1fr}}@media(max-width:620px){.coursework{grid-template-columns:minmax(0,1fr)}}
@@ -188,7 +190,7 @@ const projects=[
   {
     id:'fsae-chassis',
     name:'FSAE Chassis Design & Fabrication',
-    cover:'',        // main picture, for example 'my_photo.png'
+    cover:'fsae_chassis_frame.jpg',        // main picture, for example 'my_photo.png'
     images:[],        // more pictures, for example ['photo2.png','photo3.png']
     video:'',        // for example 'my_video.mp4'
     page:'',        // link to an older write-up, if there is one
@@ -212,7 +214,7 @@ const projects=[
   {
     id:'capstone-aero',
     name:'Capstone - Aerodynamics & Composites for FSAE Race Car',
-    cover:'',        // main picture, for example 'my_photo.png'
+    cover:'fsae_car_aero.jpg',        // main picture, for example 'my_photo.png'
     images:[],        // more pictures, for example ['photo2.png','photo3.png']
     video:'',        // for example 'my_video.mp4'
     page:'',        // link to an older write-up, if there is one
@@ -380,7 +382,8 @@ addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;consol
 if(site.photo)$('photo').innerHTML=img(site.photo,'Jake E. Torres');
 if(site.resume)$('cv').innerHTML=`<a class="sheet blank" href="${esc(site.resume)}" target="_blank" rel="noopener" aria-label="Open resume PDF"><span>Open resume</span><iframe src="${esc(site.resume)}#toolbar=0&navpanes=0&view=FitH" title="First page of resume" tabindex="-1" loading="lazy"></iframe></a>`;
 $('ways').innerHTML=[['LinkedIn',site.linkedin,site.linkedin,'icon_linkedin.svg'],['Gmail',site.email,'mailto:'+site.email,'icon_gmail.svg'],['Outlook',site.schoolEmail,'mailto:'+site.schoolEmail,'icon_outlook.svg']].map(([n,v,h,ic])=>v?`<a class="way" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><img src="${ic}" alt=""><h2>${n}</h2><p>${esc(v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</p></a>`:`<div class="way"><h2>${n}</h2><p>Coming soon</p></div>`).join('');
-$('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
+const photo=p=>/\.jpe?g$/i.test(p.cover)?' photo full':'';
+$('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank${photo(p)}">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
 const shot=o=>`<div class="blank${o.logo?' logo':' photo'}">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div>`;
 $('roles').innerHTML=roles.map(o=>`<a class="role job" href="#${o.id}"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}<span class="open">Read more</span></div>${shot(o)}</a>`).join('');
 const show=first=>{
@@ -388,7 +391,7 @@ const show=first=>{
   if(i>=0){const p=projects[i],n=projects[(i+1)%projects.length],facts=Object.entries(p.facts),steps=p.sections||Object.entries(p.steps),tba=v=>Array.isArray(v)?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>'+(v?esc(v):'<span class="tba">To be added</span>')+'</p>',one=v=>v?esc(v):'<span class="tba">To be added</span>';
     const dl=facts.length?`<dl>${facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${one(f[1])}</dd></div>`).join('')}</dl>`:'';
     $('v-project').innerHTML=`<div class="in pad"><a class="back" href="#projects">All projects</a><h1 tabindex="-1">${esc(p.name)}</h1>`
-     +(p.embed?`<iframe class="embed${p.embedTall?' tall':''}" src="${esc(p.embed)}" title="${esc(p.name)}" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="under"><a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a>${dl}</div>`:`<div class="top"><div class="blank">${p.cover?img(p.cover,p.name):'Main image'}</div>${dl}</div>`)
+     +(p.embed?`<iframe class="embed${p.embedTall?' tall':''}" src="${esc(p.embed)}" title="${esc(p.name)}" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="under"><a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a>${dl}</div>`:`<div class="top"><div class="blank${photo(p)}">${p.cover?img(p.cover,p.name):'Main image'}</div>${dl}</div>`)
      +(p.page?`<a class="more" href="${esc(p.page)}">Read the full write-up</a>`:'')
      +(p.images.length||p.video?`<div class="shots">${p.images.map((m,j)=>`<a href="${esc(m)}" target="_blank" rel="noopener">${img(m,p.name+', picture '+(j+2))}</a>`).join('')}${p.video?`<video src="${esc(p.video)}" controls playsinline preload="metadata"></video>`:''}</div>`:'')
      +`</div>${steps.length?`<div class="steps pad"><div class="in">${steps.map(f=>`<div><h3>${esc(f[0])}</h3>${tba(f[1])}</div>`).join('')}</div></div>`:''}<a class="next" href="#${n.id}"><div class="in"><h2>Next: ${esc(n.name)}</h2></div></a>`}
