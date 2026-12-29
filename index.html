@@ -1,247 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jake E. Torres | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<title>Jake E. Torres</title>
+<meta name="description" content="Jake E. Torres, mechanical engineering student at Loyola Marymount University, Class of 2027. Projects, resume and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060506;--ink:#fff;--dim:#b3b1b8;--red:#ff4f4a;--fill:#1d1b1d;--floor:#121113;--line:#333238;--panel:linear-gradient(#1b1b1f,#121215);--edge:inset 0 1px #ffffff1f,inset 0 0 0 1px #ffffff14}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 17px/1.6 Outfit,"Century Gothic","Segoe UI",Arial,sans-serif;overflow-x:clip}
+main{flex:1}h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.brand{font-weight:700;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:20px}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}h1:focus{outline:0}
+.in{width:min(1240px,100% - max(10vw,32px));margin-inline:auto}
+.pad{padding-block:clamp(36px,5vw,68px)}
+.blank{display:grid;place-items:center;text-align:center;padding:12px;background:var(--panel);color:var(--dim);font-weight:600;font-size:15px;line-height:1.35}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <header class="hero" id="home">
-    <nav class="nav">
-      <div class="logo">JET</div>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#resume">Resume</a></li>
-        <li><a href="#skills">Skills & Experience</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="hero-content">
-      <div class="hero-text">
-        <p class="eyebrow">Mechanical Engineering Student · Loyola Marymount University</p>
-        <h1 class="hero-name"><span class="hero-name-main">Jake E. Torres</span></h1>
-        <p class="hero-subtitle">Portfolio</p>
-      </div>
-    </div>
-  </header>
+<style>
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-block:10px}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.brand{font-size:21px}nav{display:flex;gap:clamp(18px,3vw,36px);font-weight:500}
+nav a:hover,nav a[aria-current]{box-shadow:inset 0 -3px var(--red)}
+</style>
+<header><div class="in">
+  <a class="brand" href="#home">Jake E. Torres</a>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
 
-  <main>
-  <section id="about" class="section">
-    <div class="section-header">
-      <h2>About Me</h2>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-text">
-        <p>
-          Mechanical Engineering student at Loyola Marymount University (Class of 2027), with strong interests across multiple engineering fields including aerodynamics, design, and applied systems. President of LMU Formula SAE (2026-2027). Aerodynamics Lead of LMU’s Formula SAE team (2024-2025), experienced in CAD, CFD, and project leadership. Proficient in SolidWorks, MATLAB, and GD&T, with proven strengths in teamwork, problem-solving, and technical design.
-        </p>
-
-        <p>
-          I split my time between the San Francisco Bay Area and Los Angeles, giving me opportunities to connect with diverse engineering and professional communities. Outside of academics, I love to work out, cook, and explore new challenges, with personal interests in sports, aviation, racing, and hands-on projects. These passions keep me curious, active, and driven to continue growing both inside and outside the classroom.
-        </p>
-      </div>
-
-      <div class="about-card">
-        <img
-          class="avatar-img"
-          src="profilepicgithub.png"
-          alt="Portrait of Jake E. Torres"
-        />
-      </div>
-    </div>
-  </section>
-
-<section id="resume" class="section alt">
-  <div class="section-header">
-    <h2>Resume</h2>
-  </div>
-
-  <div class="resume-panel">
-    <div class="resume-actions">
-      <p class="muted">View or download my full resume below.</p>
-
-      <a
-        class="btn"
-        href="resume2026.pdf"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Open Full PDF
-      </a>
-
-      <a
-        class="btn"
-        href="resume2026.pdf"
-        download
-      >
-        Download PDF
-      </a>
-    </div>
-
-    <div class="resume-viewer">
-      <embed
-        src="resume2026.pdf"
-        type="application/pdf"
-      />
+<style>
+.hero{position:relative;overflow:hidden;height:clamp(456px,48vw,750px);border-bottom:1px solid #ffffff1a;background:
+ radial-gradient(60% 95% at 76% 46%,#5d606a59,#33353c33 50%,transparent),
+ linear-gradient(100deg,#070708 30%,#131417)}
+.paper{position:absolute;inset:0;background:linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/32px 100%;-webkit-mask:linear-gradient(90deg,transparent 25%,#000 70%);mask:linear-gradient(90deg,transparent 25%,#000 70%)}
+.jet{position:absolute;top:clamp(-22px,-1.6vw,-8px);left:calc(50% - min(37vw,500px));width:min(89vw,1440px);height:auto;overflow:visible}
+.jet .f0{fill:#050506}.jet .f1{fill:url(#skinlit)}.jet .f2{fill:#1c1d21}.jet .f3{fill:#0e0f11}.jet .f4{fill:#3a1115}
+.jet .f0,.jet .f1,.jet .f2,.jet .f3,.jet .f4,.jet .glow{stroke:none;animation:fill 1.6s 2.4s ease-out both}
+@keyframes fill{from{opacity:0}to{opacity:1}}
+.jet .burnt{fill:#ff3a34;fill-opacity:.16;stroke:none}.jet .rivet,.jet .hid,.jet .inner,.jet .burnt,.tags{animation:fill 1.4s 3s ease-out both}.tags{animation-delay:3.8s}
+.jet .out,.jet .mid,.jet .thin,.jet .hot,.jet .fine,.jet .rivet,.jet .hid,.jet .inner,.jet .axis,.jet .note,.jet .cut path{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round}
+.jet .out{stroke-width:3.2}.jet .mid{stroke-width:1.7;stroke-opacity:.72}.jet .thin{stroke-width:1.5;stroke-opacity:.42}.jet .hot{stroke:#ff4f4a;stroke-width:3}
+.jet .out,.jet .mid,.jet .hot,.jet .thin{stroke-dasharray:1;animation:draw 3.2s ease-in-out both}.jet .mid,.jet .hot{animation-delay:.7s}.jet .thin{animation-delay:1.3s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.jet .axis{stroke-width:1.2;stroke-opacity:.45;stroke-dasharray:26 7 5 7}.jet .note{stroke-width:1.2;stroke-opacity:.45}
+.jet text{fill:#c9c8ce;font-size:32px}
+.jet .fine{stroke-width:1.4;stroke-opacity:.6;stroke-dasharray:1;animation:draw 3.2s 1.3s ease-in-out both}.jet .rivet{stroke-width:2.8;stroke-opacity:.42;stroke-dasharray:0 9}.jet .hid{stroke-width:1.6;stroke-opacity:.6;stroke-dasharray:9 6}.jet .inner{stroke-width:1.5;stroke-opacity:.62}.jet .heat{stroke:#ff4f4a;stroke-opacity:1;stroke-width:2}.tags circle{fill:#ff4f4a}.tags .note{stroke-opacity:.6;stroke-width:1.4}
+.sweep{will-change:transform;pointer-events:none}.cut{animation:cut 16s ease-in-out infinite alternate}.jet .cut path{stroke:#ff4f4a;stroke-width:3.5}.jet .cut .far{stroke-width:1.4;stroke-opacity:.55;stroke-dasharray:14 8}
+@keyframes cut{from{transform:translateX(120px)}to{transform:translateX(1960px)}}
+@media(max-width:900px){.jet{width:98vw;left:9vw;top:-6px}}@media(max-width:620px){.jet{width:116vw;left:3vw;top:4px}.hero{height:460px}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;-webkit-mask:linear-gradient(#000 75%,transparent);mask:linear-gradient(#000 75%,transparent);mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage{position:absolute;inset:auto 0 clamp(26px,3.2vw,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(22px,5vw,76px)}
+.name h1{font-size:clamp(46px,7.4vw,100px);line-height:1;font-weight:700;letter-spacing:-.025em;text-wrap:wrap}
+.name p{color:var(--red);font-size:clamp(18px,1.7vw,22px);font-weight:500;margin-top:10px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:10px;text-decoration:none;font-weight:600;background:#c9252b;color:#fff}.go a+a{background:#0b0b0dcc;color:#fff;box-shadow:inset 0 0 0 1px #ffffff59}.go a:hover{background:#a91c22}.go a+a:hover{background:#0b0b0d;box-shadow:inset 0 0 0 1px #fff}
+.about-b{background:radial-gradient(50% 48% at 72% 50%,#e1e0db0a,transparent),linear-gradient(#080708,var(--bg) 60%)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.blank:not(.sheet){box-shadow:var(--edge)}.about.pad{padding-top:clamp(20px,2.4vw,36px)}
+.head{aspect-ratio:4/5;border-radius:18px}
+.about p{font-size:clamp(17px,1.6vw,20px);max-width:66ch}.about p+p{margin-top:1.1em}
+.cv{background:#0e0e10;border-top:1px solid #ffffff14}.cv .in{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,72px);align-items:center}
+.sheet{width:210px;aspect-ratio:8.5/11;background:#ededf0;color:#55545a;border-radius:4px;box-shadow:0 18px 40px #000a}
+.cv p{color:var(--dim);font-size:16px;font-weight:400;margin-top:8px}
+@media(max-width:620px){.about{grid-template-columns:minmax(0,1fr)}.head{width:min(300px,100%)}}
+</style>
+<section id="v-home" data-view>
+  <div class="hero">
+    <div class="paper" aria-hidden="true"></div><svg class="jet" viewBox="0 200 2000 760" role="img" aria-label="Blueprint line drawing of a twin-tail fighter jet in flight, seen from the front and side, with the engine and intake duct shown inside the body"><defs><linearGradient id="skinlit" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34363d"/><stop offset="1" stop-color="#1b1c20"/></linearGradient><radialGradient id="burn" cx=".62" cy=".72" r=".75"><stop stop-color="#ff3a34" stop-opacity=".62"/><stop offset=".55" stop-color="#d0202a" stop-opacity=".2"/><stop offset="1" stop-color="#d0202a" stop-opacity="0"/></radialGradient></defs><g transform="rotate(17 1000 620)"><path class="f2" d="M992 298L1068 320L1242 597L1068 566Z"/><path class="f3" d="M25 666C70 715 120 745 200 775C300 808 420 835 500 851C590 868 660 878 720 880C820 884 960 894 1110 900L1400 898C1450 892 1490 872 1530 858C1610 834 1690 800 1760 790L1830 752L1500 712L1522 680L1380 694L1190 693L918 652L890 646L380 660Z"/><path class="f1" d="M25 666C60 630 100 605 160 582C230 558 310 548 370 528C392 520 405 511 420 500C455 465 500 425 530 396C570 368 610 359 650 362C710 368 770 410 828 440C880 465 960 515 1015 540C1080 575 1160 583 1240 595C1360 606 1480 640 1577 668L1522 680L1380 694L1190 693L918 652L890 646L380 660Z"/><path class="f3" d="M1790 698L2150 706L2205 716L2010 722Z"/><path class="f2" d="M1866 250L1913 277L1748 692L1575 677Z"/><path class="f1" d="M1522 678L2330 742L2385 749L2350 764L1830 752L1500 712Z"/><path class="f0" d="M918 655L1121 697L1053 868L868 842Z"/><path class="glow" fill="url(#burn)" d="M918 655L1121 697L1053 868L868 842Z"/><path class="f4" d="M420 500C455 465 500 425 530 396C570 368 610 359 650 362C710 368 770 410 828 440L846 471L690 483L530 492C500 480 455 484 420 500Z"/><path class="thin" pathLength="1" d="M160 582Q178 609 172 664Q166 696 105 736M265 556Q287 595 285 662Q279 714 205 777M370 528Q395 580 396 660Q390 727 302 808M545 533Q574 580 578 654Q572 741 480 847M700 520Q726 571 728 650Q722 752 640 876M866 505Q887 562 884 646Q878 753 800 883M960 512L985 658M1100 577L1118 682M1240 595L1270 694M1360 610L1400 693M1470 640L1500 683M1270 694L1195 899M1400 694L1325 898M1480 702L1440 892M60 640C200 598 350 592 560 594L875 575M60 694C250 742 560 786 828 800M920 560L1577 672M1822 314L1888 339M1779 378L1864 402M1735 442L1839 464M1691 506L1814 526M1648 570L1789 588M1604 634L1764 650M1007 352L1103 375M1022 405L1138 431M1038 459L1172 486M1053 512L1207 542M1619 687L1602 718M1716 695L1704 724M1813 702L1806 731M1910 710L1908 737M2007 717L2010 743M2104 725L2112 749M2201 732L2214 756"/><path class="mid" pathLength="1" d="M1866 305L1718 690M1866 305L1895 322M1045 343L1200 590M1045 343L1078 336M410 575L545 551L566 611L420 629ZM360 725L482 741L415 802L335 782ZM490 822L565 760L576 735L615 692L852 684M490 822L806 864M805 514L866 508L916 583L815 596ZM890 646L922 627L985 640M880 690L812 860M1085 688L1012 862M868 842L900 868L1110 900M1121 697L1190 693M530 492L545 533L868 505L846 471M412 503C450 497 490 499 545 533M690 483L686 521M792 475L790 511M646 484L655 424C664 398 700 398 706 424L716 480M663 420H699M660 436L702 434M668 402L672 390H694L698 404M574 488L584 440L614 436L611 486M584 440L611 486M500 487C528 458 566 452 606 464M735 478L742 446L786 452L792 474"/><path class="fine" pathLength="1" d="M600 565L700 556L712 628L612 634ZM975 565L1080 592L1092 640L990 622ZM1125 606L1225 618L1245 668L1140 662ZM1275 628L1350 638L1380 676L1296 674ZM615 692L628 701L641 691L655 700L668 690L681 699L694 689L707 698L720 688L734 697L747 688L760 696L773 687L786 695L799 686L813 694L826 685L839 693L852 684M806 862L817 852L812 837L823 827L819 813L829 803L825 788L836 778L831 764L842 753L837 739L848 729L844 715L855 704L850 690M545 551L542 560L550 566L547 575L556 581L552 590L561 596L558 605L566 611M866 508L867 521L878 527L880 539L891 546L892 558L904 564L905 577L916 583M1575 677L1588 670L1600 679L1613 672L1624 681L1637 674L1649 683L1662 677L1674 686L1687 679L1699 688L1712 681L1723 690L1736 683L1748 692M1068 566L1082 561L1093 570L1107 566L1118 575L1131 570L1143 579L1156 575L1167 584L1181 579L1192 588L1206 583L1217 593L1231 588L1242 597M462 713L492 708M470 716L494 711M590 702h14l-4 10h-14ZM425 768L450 752L462 756L436 774ZM936 508L962 548L1010 556M1040 575L1064 612L1130 622M1400 628C1420 640 1450 650 1482 654M1514 692L2338 750M1602 719l14 13h46l10 -9M1755 729l14 13h46l10 -9M1908 738l14 13h46l10 -9M478 462C520 420 572 388 640 382M508 456C540 428 572 410 604 402"/><path class="rivet" d="M421 577L537 557L555 608L429 624ZM365 730L470 744L413 796L344 779ZM811 519L864 514L907 578L820 590ZM608 569L694 562L704 623L618 629ZM983 571L1074 594L1084 635L996 620ZM1133 611L1219 621L1236 664L1146 659ZM1282 632L1347 640L1372 673L1300 671ZM383 534C404 572 404 622 392 656C382 720 347 768 312 804M505 818L572 768L584 742L620 700L840 693M900 666L1185 706L1378 706L1500 692M560 868L720 872M1012 552C1080 588 1160 597 1236 608C1340 618 1440 640 1540 668M1857 318L1706 682M1036 352L1186 584M1600 664L1858 268M1078 556L1003 312"/><path class="burnt" d="M1600 728A17.0 50 0 1 0 1600 828A17.0 50 0 1 0 1600 728M1596 731L1706 733L1706 797L1596 823Z"/><path class="hid" d="M1121 697C1190 704 1262 712 1340 716M1053 868C1150 884 1250 878 1340 864M1096 772C1180 790 1262 792 1322 790M1170 703A28.2 83 0 1 0 1170 869A28.2 83 0 1 0 1170 703M1254 709A26.9 79 0 1 0 1254 867A26.9 79 0 1 0 1254 709"/><path class="inner" d="M1340 716L1372 713L1404 718L1440 725L1480 731L1520 726L1556 725L1596 731L1650 734L1706 733M1340 864L1372 865L1404 858L1440 849L1480 841L1520 842L1556 837L1596 823L1650 808L1706 797M1340 716A25.2 74 0 1 0 1340 864A25.2 74 0 1 0 1340 716M1372 713A25.8 76 0 1 0 1372 865A25.8 76 0 1 0 1372 713M1404 718A23.8 70 0 1 0 1404 858A23.8 70 0 1 0 1404 718M1440 725A21.1 62 0 1 0 1440 849A21.1 62 0 1 0 1440 725M1480 731A18.7 55 0 1 0 1480 841A18.7 55 0 1 0 1480 731M1520 726A19.7 58 0 1 0 1520 842A19.7 58 0 1 0 1520 726M1340 772A6.1 18 0 1 0 1340 808A6.1 18 0 1 0 1340 772M1346 790L1365 806M1346 796L1361 830M1345 802L1355 849M1343 806L1348 861M1341 808L1339 864M1339 808L1330 858M1337 806L1323 844M1335 802L1318 824M1334 796L1315 800M1334 790L1315 774M1334 784L1319 750M1335 778L1325 731M1337 774L1332 719M1339 772L1341 716M1341 772L1350 722M1343 774L1357 736M1345 778L1362 756M1346 784L1365 780"/><path class="inner heat" d="M1556 725A19.0 56 0 1 0 1556 837A19.0 56 0 1 0 1556 725M1596 731A15.6 46 0 1 0 1596 823A15.6 46 0 1 0 1596 731M1650 734A12.6 37 0 1 0 1650 808A12.6 37 0 1 0 1650 734M1706 733A10.9 32 0 1 0 1706 797A10.9 32 0 1 0 1706 733M1706 733L1706 797"/><path class="out" pathLength="1" d="M992 298L1068 320L1242 597L1068 566Z"/><path class="out" pathLength="1" d="M25 666C60 630 100 605 160 582C230 558 310 548 370 528C392 520 405 511 420 500C455 465 500 425 530 396C570 368 610 359 650 362C710 368 770 410 828 440C880 465 960 515 1015 540C1080 575 1160 583 1240 595C1360 606 1480 640 1577 668"/><path class="out" pathLength="1" d="M25 666C70 715 120 745 200 775C300 808 420 835 500 851C590 868 660 878 720 880C820 884 960 894 1110 900L1400 898C1450 892 1490 872 1530 858C1610 834 1690 800 1760 790L1830 752"/><path class="out" pathLength="1" d="M25 666L380 660L890 646L918 652L1190 693L1110 900M1190 693L1380 694L1522 680"/><path class="out" pathLength="1" d="M1790 698L2150 706L2205 716L2010 722Z"/><path class="out" pathLength="1" d="M1866 250L1913 277L1748 692L1575 677Z"/><path class="out" pathLength="1" d="M1522 678L2330 742L2385 749L2350 764L1830 752L1500 712Z"/><path class="hot" pathLength="1" d="M918 655L1121 697L1053 868L868 842Z"/><path class="hot" pathLength="1" d="M420 500C455 465 500 425 530 396C570 368 610 359 650 362C710 368 770 410 828 440L846 471L690 483L530 492C500 480 455 484 420 500Z"/></g></svg><svg class="jet sweep" viewBox="0 200 2000 760" aria-hidden="true"><defs><clipPath id="skin"><path d="M25 666C60 630 100 605 160 582C230 558 310 548 370 528C392 520 405 511 420 500C455 465 500 425 530 396C570 368 610 359 650 362C710 368 770 410 828 440C880 465 960 515 1015 540C1080 575 1160 583 1240 595C1360 606 1480 640 1577 668L1522 680L1380 694L1190 693L918 652L890 646L380 660Z"/><path d="M25 666C70 715 120 745 200 775C300 808 420 835 500 851C590 868 660 878 720 880C820 884 960 894 1110 900L1400 898C1450 892 1490 872 1530 858C1610 834 1690 800 1760 790L1830 752L1500 712L1522 680L1380 694L1190 693L918 652L890 646L380 660Z"/><path d="M1522 678L2330 742L2385 749L2350 764L1830 752L1500 712Z"/><path d="M1866 250L1913 277L1748 692L1575 677Z"/><path d="M992 298L1068 320L1242 597L1068 566Z"/></clipPath></defs><g transform="rotate(17 1000 620)"><g clip-path="url(#skin)"><g class="cut"><path d="M70 180L-70 980"/></g></g></g></svg>
+    
+    <div class="in stage">
+      <div class="name"><h1 tabindex="-1">Jake E. Torres</h1><p>Mechanical Engineer</p>
+        <div class="go"><a href="#projects">View projects</a><a href="#resume">Resume</a></div></div>
     </div>
   </div>
+  <div class="about-b"><div class="in pad about">
+    <figure class="head blank" id="photo">Headshot</figure>
+    <div>
+      <p>Mechanical Engineering student at Loyola Marymount University (Class of 2027), with strong interests across multiple engineering fields including automotive, defense, technology, and aerospace.</p>
+      <p>I split my time between the San Francisco Bay Area and Los Angeles, giving me opportunities to connect with diverse engineering and professional communities. Outside of academics, I love to work out, cook, and explore new challenges, with personal interests in sports, aviation, racing, and hands-on projects. These passions keep me curious, active, and driven to continue growing both inside and outside the classroom.</p>
+    </div>
+  </div></div>
+  <div class="cv pad" id="resume"><div class="in">
+    <div id="cv"><div class="sheet blank">Resume first page</div></div>
+    <div><h2>Resume</h2><p>Click the page to open the PDF.</p><div class="go"><a href="resume2026.pdf" target="_blank" rel="noopener">Open PDF</a><a href="resume2026.pdf" download>Download</a></div></div>
+  </div></div>
 </section>
 
-
-    <section id="skills" class="section">
-      <div class="section-header">
-        <h2>Skills & Experience</h2>
-      </div>
-      <div class="skills-grid">
-        <article class="experience-card">
-          <div class="upload-block">
-  <div class="upload-preview">
-    <img class="skill-logo" src="serra_logo.png" alt="Junipero Serra High School logo" />
+<style>
+.role{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:32px;padding:clamp(20px,2.6vw,34px);background:var(--panel);border:1px solid #b3262d;border-radius:20px}
+.role+.role{margin-top:clamp(20px,2.6vw,34px)}.role>img{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:12px;padding:10px}
+#v-experience ul{margin:14px 0 0;padding:0;list-style:none}#v-experience li{padding:5px 0 5px 20px;position:relative;color:#d9d8de}#v-experience li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:2px;background:var(--red)}
+.role ul{columns:2 260px;column-gap:40px}.role li,.course li{break-inside:avoid}
+.job{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:14px;gap:14px;min-height:clamp(230px,25vw,340px)}.job>div:first-child{padding:16px 8px 16px clamp(8px,2.4vw,36px)}.job h2{font-size:clamp(22px,2.7vw,36px)}.job p{color:var(--red);font-size:18px;margin-top:8px}.job p.when{color:#d9d8de;margin-top:2px}.job ul{columns:auto}.job .blank{align-self:stretch;border-radius:10px;background:#0a0a0c}.sub{margin-top:clamp(40px,5vw,64px)}.tba{color:#8b8991}
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4.5vw,64px);align-items:center}.skills>img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:22px}
+.courses{columns:3 260px;column-gap:clamp(28px,4vw,56px);margin-top:26px}.course{break-inside:avoid;padding-bottom:28px}
+@media(max-width:620px){.role,.skills{grid-template-columns:minmax(0,1fr)}.role>img{width:104px;height:104px}}
+@media(max-width:620px){.role.job{gap:10px;min-height:0}.role.job .blank{aspect-ratio:16/9}.card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.card h2{font-size:19px!important}}
+</style>
+<section id="v-experience" class="wall" data-view hidden>
+  <div class="in pad"><h1 tabindex="-1">Experience</h1><div id="roles"></div>
+    <h2 class="sub">Education</h2>
+    <article class="role"><img src="lmu_logo.png" alt="Loyola Marymount University logo"><div><h2>Loyola Marymount University</h2><ul><li>Mechanical Engineering, Class of 2027</li><li>Co-Founder, Lions Motorsport Formula SAE</li><li>Member, LMU Additive Manufacturing Club</li><li>Member, Sigma Phi Epsilon</li></ul></div></article>
   </div>
-</div>
-          <div class="experience-text">
-            <strong>Junipero Serra High School</strong>
-            <ul>
-              <li>4.0 GPA Student</li>
-              <li>Principle's List All Semester's HS Career</li>
-              <li>Student Ambassador (2021-2023)</li>
-              <li>Co-Founder Serra Aviation Club</li>
-              <li>National Honor Society Member</li>
-              <li>National Honor Society Service Chair</li>
-              <li>Varsity Baseball Team Captain</li>
-              <li>Outstanding Student Award (2022)</li>
-              <li>Tom Thompson San Mateo Rotary Club Scholarship</li>
-              <li>California Scholarship Federation Awardee</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="experience-card">
-        <div class="upload-block">
-  <div class="upload-preview">
-    <img class="skill-logo" src="lmu_logo.png" alt="Loyola Marymount University logo" />
-  </div>
-</div>
-
-          <div class="experience-text">
-            <strong>Loyola Marymount University</strong>
-            <ul>
-              <li>Co-Founder of Lions Motorsports Formula SAE</li>
-              <li>President of Lions Motorsports Formula SAE (2026-2027)</li>
-              <li>Team Leader of Aerodynamics Team (2025-2026)</li>
-              <li>Member of LMU Additive Manufacturing Club</li>
-              <li>Member of Sigma Phi Epsilon</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="experience-card">
-          <div class="upload-block">
-            <div class="upload-preview">
-              <img class="skill-photo" src="rotarypic.png" alt="Photo of Jake E. Torres" />
-            </div>
-          </div>
-
-          <div class="experience-text">
-            <strong>Skills Learned</strong>
-            <div class="skill-group">
-              <p class="skill-label">Non-Technical</p>
-              <p class="skill-items">Public Speaking · Teamwork · Leadership · Collaboration · Problem Solving · Critical Thinking · Responsibility</p>
-            </div>
-            <div class="skill-group">
-              <p class="skill-label">Technical</p>
-              <p class="skill-items">SolidWorks · GD&T · AutoCAD · Prototyping / Design · Additive Manufacturing (3D Printing) · MATLAB</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="courses" class="section">
-  <div class="section-header">
-    <h2>Relevant Courses Taken</h2>
-  </div>
-
-  <div class="courses-container">
-    <ul class="courses-list">
-   <!-- Math & Analytical Foundations -->
-  <li><strong>Mathematics & Analysis:</strong></li>
-  <li>Calculus 1</li>
-  <li>Calculus 2</li>
-  <li>Calculus 3</li>
-  <li>Differential Equations & Linear Algebra</li>
-
-  <!-- Science Foundations -->
-  <li><strong>Science Foundations:</strong></li>
-  <li>General Chemistry 1</li>
-  <li>General Chemistry Lab 1</li>
-  <li>Biology for Engineers</li>
-  <li>Physics 1 Mechanics</li>
-  <li>Physics 2 Electromagnetism</li>
-
-  <!-- Engineering Core -->
-  <li><strong>Engineering Core:</strong></li>
-  <li>Intro to Engineering Analysis</li>
-  <li>Engineering Visualization</li>
-  <li>Statics</li>
-  <li>Dynamics & Controls 1</li>
-  <li>Dynamics & Controls 2</li>
-  <li>Mechanics of Materials</li>
-  <li>Thermodynamics</li>
-  <li>Fluid Mechanics</li>
-  <li>Heat Transfer</li>
-  <li>Machine Design</li>
-
-  <!-- Design & Manufacturing -->
-  <li><strong>Design & Manufacturing:</strong></li>
-  <li>Design & Manufacturing</li>
-  <li>Materials Science</li>
-
-  <!-- Labs & Applied Engineering -->
-  <li><strong>Labs & Applied Engineering:</strong></li>
-  <li>Mechanical Engineering Lab 1</li>
-  <li>Mechanical Engineering Lab 2</li>
-  <li>Mechanical Engineering Lab 3</li>
-  <li>Instrumentation & Magnetism (Circuits)</li>
-
-  <!-- Computational & Interdisciplinary -->
-  <li><strong>Computational & Interdisciplinary:</strong></li>
-  <li>Computational Engineering (Matlab)</li>
-  <li>Artificial Intelligence Innovations for Global Economy</li>
-       </ul>
-  </div>
+  <div style="background:var(--floor)"><div class="in pad skills"><img src="rotarypic.png" alt="Jake E. Torres"><div><h2>Skills</h2><div class="two"><div><h3>Technical</h3><ul><li>SolidWorks</li><li>GD&amp;T</li><li>AutoCAD</li><li>MATLAB</li><li>Prototyping and design</li><li>Additive manufacturing (3D printing)</li></ul></div><div><h3>Non-technical</h3><ul><li>Public speaking</li><li>Teamwork</li><li>Leadership</li><li>Collaboration</li><li>Problem solving</li><li>Critical thinking</li><li>Responsibility</li></ul></div></div></div></div></div>
+  <div class="in pad"><h2>Relevant courses</h2><div class="courses"><div class="course"><h3>Engineering core</h3><ul><li>Intro to Engineering Analysis</li><li>Engineering Visualization</li><li>Statics</li><li>Dynamics &amp; Controls 1</li><li>Dynamics &amp; Controls 2</li><li>Mechanics of Materials</li><li>Thermodynamics</li><li>Fluid Mechanics</li><li>Heat Transfer</li><li>Machine Design</li></ul></div><div class="course"><h3>Design and manufacturing</h3><ul><li>Design &amp; Manufacturing</li><li>Materials Science</li></ul></div><div class="course"><h3>Labs and applied engineering</h3><ul><li>Mechanical Engineering Lab 1</li><li>Mechanical Engineering Lab 2</li><li>Mechanical Engineering Lab 3</li><li>Instrumentation &amp; Magnetism (Circuits)</li></ul></div><div class="course"><h3>Computational and interdisciplinary</h3><ul><li>Computational Engineering (MATLAB)</li><li>Artificial Intelligence Innovations for Global Economy</li></ul></div><div class="course"><h3>Mathematics</h3><ul><li>Calculus 1</li><li>Calculus 2</li><li>Calculus 3</li><li>Differential Equations &amp; Linear Algebra</li></ul></div><div class="course"><h3>Science foundations</h3><ul><li>General Chemistry 1</li><li>General Chemistry Lab 1</li><li>Biology for Engineers</li><li>Physics 1 Mechanics</li><li>Physics 2 Electromagnetism</li></ul></div></div></div>
 </section>
 
-    <section id="projects" class="section alt">
-      <div class="section-header">
-        <h2>Projects</h2>
-      </div>
-      <div class="project-index-card project-index-cta">
-        <a href="projects.html">View the full projects index</a>
-      </div>
-    </section>
+<style>
+.wall{background:radial-gradient(90% 520px at 78% -60px,#5d606a40,transparent)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.6vw,34px);margin-top:32px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(230px,25vw,340px);background:var(--panel);border:1px solid #b3262d;border-radius:20px;padding:14px;gap:14px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{border-color:#ff4f4a;box-shadow:0 0 0 1px #ff4f4a,0 0 34px -4px #ff2f2f80}
+.card h2{align-self:center;padding-left:clamp(8px,2.4vw,36px);font-size:clamp(22px,2.7vw,36px)}
+.card .blank{border-radius:10px;background:#0a0a0c}
+@media(max-width:620px){.card{height:auto;aspect-ratio:1.7;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}.card h2{font-size:clamp(20px,5.4vw,30px)}}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;text-underline-offset:5px;text-decoration-color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);margin-top:28px;align-items:center}
+.top .blank{aspect-ratio:4/3;border-radius:18px}
+dl{margin:0}dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:1px solid var(--line);padding:11px 0}dl div:last-child{border-bottom:1px solid var(--line)}dt{font-weight:650}dd{margin:0;color:var(--dim);font-size:16px;font-weight:400}
+.steps{background:var(--floor)}.steps .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,72px)}
+.steps p{margin-top:6px;color:var(--dim);font-size:16px;font-weight:400}
+.blank img,.shot img{display:block;width:100%;height:100%;object-fit:cover}.blank:has(img),.head:has(img){padding:0;overflow:hidden;position:relative}.blank>img{position:absolute;inset:0}
+.card .blank img{object-fit:contain;background:#fff}.top .blank img{object-fit:contain;background:#fff}
+a.sheet{display:block;position:relative;overflow:hidden;padding:0;text-decoration:none}a.sheet span{position:absolute;inset:0;display:grid;place-items:center}a.sheet iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#fff}a.sheet:hover{outline:3px solid var(--red)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:clamp(28px,4vw,48px)}.shots a,.shots video{display:block;aspect-ratio:4/3;width:100%;border-radius:14px;overflow:hidden;background:#fff}.shots video{background:#000}.shots img{width:100%;height:100%;object-fit:contain;display:block}
+.embed{display:block;width:100%;aspect-ratio:16/9;margin-top:28px;border:1px solid #ffffff1f;border-radius:18px;background:#111}.embed.tall{aspect-ratio:auto;height:min(80vh,820px);background:#fff}.under{display:grid;grid-template-columns:auto minmax(0,420px);justify-content:space-between;align-items:center;gap:24px;margin-top:20px}.under .more{margin-top:0;justify-self:start}.steps ul{margin:8px 0 0;padding-left:20px;color:var(--dim)}.steps li{padding:3px 0}.steps li::marker{color:var(--red)}
+@media(max-width:620px){.under{grid-template-columns:minmax(0,1fr)}}
+.more{display:inline-flex;align-items:center;min-height:46px;margin-top:24px;padding:0 22px;border-radius:10px;background:#c9252b;font-weight:600;text-decoration:none}
+a.way{display:block;text-decoration:none}a.way:hover{border-color:#ff4f4a}
+.next{background:var(--fill);display:block;text-decoration:none}.next:hover{background:#2e2b2d}.next .in{padding-block:26px}
+@media(max-width:700px){.top,.steps .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-projects" class="wall" data-view hidden><div class="in pad"><h1 tabindex="-1">Projects</h1><div class="cards" id="cards"></div></div></section>
+<section id="v-project" class="wall" data-view hidden></section>
 
-    <section id="contact" class="section">
-      <div class="section-header">
-        <h2>Contact</h2>
-      </div>
-      <div class="contact-buttons">
-        <a class="btn primary" href="https://www.linkedin.com/in/jake-e-torres-a6591a296/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="btn primary" href="mailto:jet2sfo@gmail.com">Gmail</a>
-        <a class="btn primary" href="mailto:jtorre62@lion.lmu.edu">Outlook</a>
-      </div>
-    </section>
-  </main>
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin-top:32px}
+.way{background:var(--panel);border:1px solid #b3262d;border-radius:20px;padding:clamp(24px,4vw,44px)}
+.way p{color:var(--dim);margin-top:10px;overflow-wrap:anywhere;font-size:16px;font-weight:400}
+.ty{text-align:center;background:linear-gradient(#161517,#0a090a)}.ty p{margin-top:10px;color:var(--dim);font-size:16px;font-weight:400}
+@media(max-width:620px){.ways{grid-template-columns:minmax(0,1fr)}}
+footer{font-size:15px;color:var(--dim);padding-block:20px}
+</style>
+<section id="v-contact" class="wall" data-view hidden>
+  <div class="in pad"><h1 tabindex="-1">Contact</h1><div class="ways" id="ways">
+    </div></div>
+  <div class="ty pad"><div class="in"><h2>Thank you</h2><p>Thanks for taking the time to look through my work.</p></div></div>
+</section>
+</main>
+<footer><div class="in">Jake E. Torres, Mechanical Engineer</div></footer>
 
-  <footer class="footer">
-    <p>Thank you — Jake E. Torres</p>
-  </footer>
-  <script src="script.js"></script>
+<script>
+{
+// ===== EDIT THIS PART =====
+const site={
+  photo:'profilepicgithub.png',
+  resume:'resume2026.pdf',
+  linkedin:'https://www.linkedin.com/in/jake-e-torres-a6591a296/',
+  email:'jet2sfo@gmail.com',
+  schoolEmail:'jtorre62@lion.lmu.edu'
+};
+// PROJECTS: one block each, shown top to bottom in this order.
+// Type between the quotes. Use a backslash before an apostrophe, like: team\'s
+// Anything left empty shows 'To be added' on the project page.
+const projects=[
+  {
+    id:'president-fsae',
+    name:'President - Lions Motorsport FSAE',
+    cover:'',        // main picture, for example 'my_photo.png'
+    images:[],        // more pictures, for example ['photo2.png','photo3.png']
+    video:'',        // for example 'my_video.mp4'
+    page:'',        // link to an older write-up, if there is one
+    facts:{
+      Role:'',
+      Team:'',
+      Dates:'',
+      Software:'',
+      Materials:'',
+      Process:''
+    },
+    steps:{
+      Problem:'',
+      Requirements:'',
+      Design:'',
+      Analysis:'',
+      Manufacturing:'',
+      'Testing and results':''
+    }
+  },
+  {
+    id:'capstone-aero',
+    name:'Capstone - Aerodynamics & Composites for FSAE Race Car',
+    cover:'',        // main picture, for example 'my_photo.png'
+    images:[],        // more pictures, for example ['photo2.png','photo3.png']
+    video:'',        // for example 'my_video.mp4'
+    page:'',        // link to an older write-up, if there is one
+    facts:{
+      Role:'',
+      Team:'',
+      Dates:'',
+      Software:'',
+      Materials:'',
+      Process:''
+    },
+    steps:{
+      Problem:'',
+      Requirements:'',
+      Design:'',
+      Analysis:'',
+      Manufacturing:'',
+      'Testing and results':''
+    }
+  },
+  {
+    id:'drone-basketball',
+    name:'Drone Basketball 2D Video Game',
+    cover:'',
+    images:[],
+    video:'',
+    embed:'https://drive.google.com/file/d/1NIOTAZYQJp5eSqysVzNkgSGfaNXEvttq/preview',
+    link:'https://drive.google.com/file/d/1NIOTAZYQJp5eSqysVzNkgSGfaNXEvttq/view',
+    linkText:'Open video in new tab',
+    facts:{Dates:'2025',Software:'MATLAB and Simulink'},
+    sections:[
+      ['Overview','Designed and tuned a control system for a virtual quadcopter competing in a 1-vs-1 drone-basketball simulation using MATLAB and Simulink. Implemented PID controllers and state-machine logic for motion control, ball handling, and shot execution.'],
+      ['Challenges',[
+        'Tuning multi-axis PID controllers for stable, responsive flight.',
+        'Applying root locus and pole placement without overshoot.',
+        'Refining AI-assisted code for consistent simulation behavior.',
+        'Coordinating ball tracking, positioning, and release timing.']],
+      ['Outcome',[
+        'Achieved smooth, stable control across all axes.',
+        'Integrated MATLAB code, Simulink blocks, and state logic successfully.',
+        'Delivered a reliable, autonomous drone player.']]
+    ]
+  },
+  {
+    id:'dfm-cad',
+    name:'Design For Manufacturing CAD Projects',
+    cover:'',        // main picture, for example 'my_photo.png'
+    images:[],        // more pictures, for example ['photo2.png','photo3.png']
+    video:'',        // for example 'my_video.mp4'
+    page:'',        // link to an older write-up, if there is one
+    facts:{
+      Role:'',
+      Team:'',
+      Dates:'',
+      Software:'',
+      Materials:'',
+      Process:''
+    },
+    steps:{
+      Problem:'',
+      Requirements:'',
+      Design:'',
+      Analysis:'',
+      Manufacturing:'',
+      'Testing and results':''
+    }
+  },
+  {
+    id:'wind-turbine',
+    name:'Wind Turbine Design & Testing',
+    cover:'',
+    images:[],
+    video:'',
+    embed:'https://docs.google.com/document/d/e/2PACX-1vRh-XmrQLTzyqL5izlaotskdLf9ej7BgvZhChhHfx9vmeFDoHYL3t9MA5F9YWXE1UY4jEy8FFIcDwcH/pub?embedded=true',
+    embedTall:true,
+    link:'https://docs.google.com/document/d/e/2PACX-1vRh-XmrQLTzyqL5izlaotskdLf9ej7BgvZhChhHfx9vmeFDoHYL3t9MA5F9YWXE1UY4jEy8FFIcDwcH/pub',
+    linkText:'Open report in new tab',
+    facts:{Dates:'2025'},
+    sections:[
+      ['Overview','Designed and manufactured a small-scale wind turbine using a NACA 4415 airfoil to optimize aerodynamic efficiency, structural stability, and manufacturability.'],
+      ['Challenges',[
+        'Integrating the NACA 4415 airfoil while balancing lift, drag, and structural constraints.',
+        'Designing blade geometry and chord distribution for efficient airflow capture.',
+        'Ensuring proper fit, tolerances, and alignment for reliable assembly and testing.']],
+      ['Outcome',[
+        'Successfully fabricated and assembled a functional wind turbine.',
+        'Achieved stable operation and consistent performance during testing.',
+        'Delivered a compact, manufacturable design that met project requirements.']]
+    ]
+  },
+  {
+    id:'3d-printed-mounts',
+    name:'3D Printed Car Stands & Helmet Mounts',
+    cover:'',        // main picture, for example 'my_photo.png'
+    images:[],        // more pictures, for example ['photo2.png','photo3.png']
+    video:'',        // for example 'my_video.mp4'
+    page:'',        // link to an older write-up, if there is one
+    facts:{
+      Role:'',
+      Team:'',
+      Dates:'',
+      Software:'',
+      Materials:'',
+      Process:''
+    },
+    steps:{
+      Problem:'',
+      Requirements:'',
+      Design:'',
+      Analysis:'',
+      Manufacturing:'',
+      'Testing and results':''
+    }
+  },
+  {
+    id:'autocad',
+    name:'AutoCAD - 2D CAD & Blueprints',
+    cover:'autocad_image1.png',        // main picture, for example 'my_photo.png'
+    images:['autocad_image2.png','autocad_image3.png','autocad_image4.png'],        // more pictures, for example ['photo2.png','photo3.png']
+    video:'',        // for example 'my_video.mp4'
+    page:'',        // link to an older write-up, if there is one
+    facts:{
+      Role:'',
+      Team:'',
+      Dates:'2023',
+      Software:'AutoCAD',
+      Materials:'',
+      Process:''
+    },
+    steps:{
+      Problem:'',
+      Requirements:'',
+      Design:'',
+      Analysis:'',
+      Manufacturing:'',
+      'Testing and results':''
+    }
+  }
+];
+// EXPERIENCE: shown top to bottom in this order. image is the picture on the right. Put each bullet point in quotes inside points:[ ].
+const roles=[
+  {title:'President',org:'Formula SAE',dates:'May 2026 - May 2027',image:'',points:[]},
+  {title:'Engineering Intern',org:'R3 Motorsports',dates:'June 2026 - August 2026',image:'',points:[]},
+  {title:'Aerodynamics Team Lead',org:'Formula SAE',dates:'August 2024 - May 2025',image:'',points:[]}
+];
+// ===== END OF EDIT PART =====
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}">`;
+// A picture that cannot be found is removed instead of showing a broken icon.
+addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;console.warn('Image not found:',t.getAttribute('src'));const l=t.closest('.shots a');l?l.remove():t.remove()},true);
+if(site.photo)$('photo').innerHTML=img(site.photo,'Jake E. Torres');
+if(site.resume)$('cv').innerHTML=`<a class="sheet blank" href="${esc(site.resume)}" target="_blank" rel="noopener" aria-label="Open resume PDF"><span>Open resume</span><iframe src="${esc(site.resume)}#toolbar=0&navpanes=0&view=FitH" title="First page of resume" tabindex="-1" loading="lazy"></iframe></a>`;
+$('ways').innerHTML=[['LinkedIn',site.linkedin,site.linkedin],['Email',site.email,'mailto:'+site.email],['LMU email',site.schoolEmail,'mailto:'+site.schoolEmail]].map(([n,v,h])=>v?`<a class="way" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><h2>${n}</h2><p>${esc(v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</p></a>`:`<div class="way"><h2>${n}</h2><p>Coming soon</p></div>`).join('');
+$('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
+$('roles').innerHTML=roles.map(o=>`<article class="role job"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}${o.points.length?`<ul>${o.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div><div class="blank">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div></article>`).join('');
+const show=first=>{
+  const k=location.hash.slice(1),i=projects.findIndex(p=>p.id===k),v=i>=0?'project':['experience','projects','contact'].includes(k)?k:'home';
+  if(i>=0){const p=projects[i],n=projects[(i+1)%projects.length],facts=Object.entries(p.facts),steps=p.sections||Object.entries(p.steps),tba=v=>Array.isArray(v)?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>'+(v?esc(v):'<span class="tba">To be added</span>')+'</p>',one=v=>v?esc(v):'<span class="tba">To be added</span>';
+    const dl=facts.length?`<dl>${facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${one(f[1])}</dd></div>`).join('')}</dl>`:'';
+    $('v-project').innerHTML=`<div class="in pad"><a class="back" href="#projects">All projects</a><h1 tabindex="-1">${esc(p.name)}</h1>`
+     +(p.embed?`<iframe class="embed${p.embedTall?' tall':''}" src="${esc(p.embed)}" title="${esc(p.name)}" allow="autoplay; fullscreen" allowfullscreen></iframe><div class="under"><a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkText)}</a>${dl}</div>`:`<div class="top"><div class="blank">${p.cover?img(p.cover,p.name):'Main image'}</div>${dl}</div>`)
+     +(p.page?`<a class="more" href="${esc(p.page)}">Read the full write-up</a>`:'')
+     +(p.images.length||p.video?`<div class="shots">${p.images.map((m,j)=>`<a href="${esc(m)}" target="_blank" rel="noopener">${img(m,p.name+', picture '+(j+2))}</a>`).join('')}${p.video?`<video src="${esc(p.video)}" controls playsinline preload="metadata"></video>`:''}</div>`:'')
+     +`</div>${steps.length?`<div class="steps pad"><div class="in">${steps.map(f=>`<div><h3>${esc(f[0])}</h3>${tba(f[1])}</div>`).join('')}</div></div>`:''}<a class="next" href="#${n.id}"><div class="in"><h2>Next: ${esc(n.name)}</h2></div></a>`}
+  document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v==='project'?'projects':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(first!==true){scrollTo(0,0);$('v-'+v).querySelector('h1').focus({preventScroll:true})}
+  if(k==='resume')$('resume').scrollIntoView();
+};
+addEventListener('hashchange',show);show(true);
+}
+</script>
 </body>
 </html>
