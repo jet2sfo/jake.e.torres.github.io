@@ -12,7 +12,7 @@ try{
     document.addEventListener('visibilitychange',()=>{last=0; if(!document.hidden)go()});
     hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){const b=hero.getBoundingClientRect(); j.mouse.x=(e.clientX-b.left)/b.width*2-1; j.mouse.y=(e.clientY-b.top)/b.height*2-1}});
     hero.addEventListener('pointerleave',()=>{j.mouse.x=j.mouse.y=0});
-    hero.addEventListener('click',e=>{if(!e.target.closest('a')&&t>j.END)t=0}); // click the jet to watch it again
+    hero.addEventListener('click',e=>{if(!e.target.closest('a')&&t>j.END){t=0; dispatchEvent(new Event('jet-replay'))}}); // click the jet to watch it again
     go()
   }
   window.__jet={at:x=>{t=x;j.draw(x);c.classList.add('on')},stop:()=>{seen=false},END:j.END,info:j.info};
