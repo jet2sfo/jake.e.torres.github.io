@@ -38,7 +38,9 @@ export function start(canvas,{still=false}={}){
     if(outline){const g=(rim||geo).clone(); g.deleteAttribute('normal'); g.deleteAttribute('uv'); const w=mergeVertices(g,1e-3); w.computeVertexNormals();
       const h=hull(color); const o=new T.Mesh(w,h); if(mat===glass){h.transparent=true;o.renderOrder=6;m.renderOrder=5} p.g.add(o); p.hulls.push({m:h,c:color})}
     return m}
-  function lines(p,segs,mat){if(!segs.length)return; const g=new LineSegmentsGeometry(); g.setPositions(segs.flatMap(v=>[v.x,v.y,v.z])); const l=new LineSegments2(g,mat); l.frustumCulled=false; p.g.add(l); return l}
+  // Lines are collected per part and style, then drawn together to keep the animation smooth.
+  function lines(p,segs,mat){const m=p.lines||=new Map(); if(!m.has(mat))m.set(mat,[]); const a=m.get(mat); for(const v of segs)a.push(v.x,v.y,v.z)}
+  const flush=()=>parts.forEach(p=>p.lines?.forEach((a,mat)=>{if(!a.length)return; const g=new LineSegmentsGeometry(); g.setPositions(a); const l=new LineSegments2(g,mat); l.frustumCulled=false; p.g.add(l)}));
   const poly=(pts,close)=>{const s=[]; for(let i=0;i<pts.length-(close?0:1);i++)s.push(pts[i],pts[(i+1)%pts.length]); return s};
 
   // ---- lofted bodies: st = [x, halfWidth, top, bottom, chineHeight]
@@ -127,6 +129,7 @@ export function start(canvas,{still=false}={}){
   // nozzles
   both(s=>{const z=.86*s,p=part('nozzle',[7.4,-.6,s*.7],s>0?next(.15):next(.1),1.2); const q=(x,h,w)=>[V(x,h+.08,z-w),V(x,h+.08,z+w),V(x,-h+.04,z+w),V(x,-h+.04,z-w)]; const a=q(16.6,.44,.62),b=q(17.5,.36,.6),c=q(18.3,.14,.56); mesh(p,loft([a,b,c],true,false),metal,{outline:false,crease:.2}); for(const r of [a,b])lines(p,poly(r,true),edge); lines(p,poly(c,true),redLine); for(let i=0;i<4;i++)lines(p,poly([a[i],b[i],c[i]]),edge); mesh(p,loft([q(17.6,.3,.56),q(17.62,.3,.56)]),hot,{outline:false})});
 
+  flush();
   // dashed guide lines showing where each part goes
   const dash=new T.LineDashedMaterial({color:'#ff4f4a',transparent:true,opacity:.55,dashSize:.22,gapSize:.16,depthWrite:false});
   parts.forEach(p=>{if(p.off.lengthSq()<1)return; const c=new T.Box3().setFromObject(p.g).getCenter(V(0,0,0)); jet.worldToLocal(c); p.c=c; const g=new T.BufferGeometry().setFromPoints([c,c.clone().add(p.off)]); p.guide=new T.Line(g,dash); p.guide.frustumCulled=false; jet.add(p.guide)});
@@ -135,7 +138,7 @@ export function start(canvas,{still=false}={}){
   // ---- camera: [yaw, pitch, roll, distance, shiftX, shiftY]
   let wide=true, W0=1,H0=1;
   const pose=()=>wide?{a:[-.88,.36,-.40,41,-3.6,-1.6],b:[-.70,.22,-.42,21.5,-2.3,-1.0]}:{a:[-.88,.38,-.34,74,.4,-6.4],b:[-.72,.24,-.42,50,-.3,-5.2]};
-  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h||(w===W0&&h===H0))return; W0=w;H0=h; wide=w>760; R.setPixelRatio(Math.min(devicePixelRatio||1,wide?2:2.5)); R.setSize(w,h,false); res.set(w,h); mats.forEach(m=>{m.linewidth=(m.w0??=m.linewidth)*(wide?1:.75)}); parts.forEach(p=>p.hulls.forEach(q=>q.m.uniforms.w.value=wide?2.1:1.5)); cam.aspect=w/h; cam.updateProjectionMatrix()}
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight; if(!w||!h||(w===W0&&h===H0))return; W0=w;H0=h; wide=w>760; R.setPixelRatio(Math.min(devicePixelRatio||1,wide?1.75:2)); R.setSize(w,h,false); res.set(w,h); mats.forEach(m=>{m.linewidth=(m.w0??=m.linewidth)*(wide?1:.75)}); parts.forEach(p=>p.hulls.forEach(q=>q.m.uniforms.w.value=wide?2.1:1.5)); cam.aspect=w/h; cam.updateProjectionMatrix()}
   const mouse={x:0,y:0,sx:0,sy:0};
   function draw(time){ resize(); const e=still?END+1:time;
     for(const p of parts){const k=smooth(clamp((e-p.at)/p.dur)), intro=still?0:Math.pow(1-clamp(e/1.3),3)*.35; p.g.position.copy(p.off).multiplyScalar((1-k)*(1+intro));
@@ -145,5 +148,5 @@ export function start(canvas,{still=false}={}){
     mouse.sx+=(mouse.x-mouse.sx)*.05; mouse.sy+=(mouse.y-mouse.sy)*.05;
     rig.rotation.set(0,0,0); rig.rotation.order='ZXY'; rig.rotation.y=v[0]*-1+Math.sin(e*.35)*.035*idle+mouse.sx*.10; rig.rotation.x=v[1]+Math.sin(e*.27+1)*.018*idle+mouse.sy*.05; rig.rotation.z=v[2]+Math.sin(e*.4)*.012*idle;
     cam.position.set(v[4],v[5]-Math.sin(e*.6)*.12*idle,v[3]); cam.lookAt(v[4],v[5]-Math.sin(e*.6)*.12*idle,0); R.render(scene,cam)}
-  return {draw,END,mouse,resize}
+  return {draw,END,mouse,resize,info:R.info}
 }

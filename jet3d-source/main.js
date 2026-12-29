@@ -15,6 +15,6 @@ try{
     hero.addEventListener('click',e=>{if(!e.target.closest('a')&&t>j.END)t=0}); // click the jet to watch it again
     go()
   }
-  window.__jet={at:x=>{t=x;j.draw(x);c.classList.add('on')},stop:()=>{seen=false},END:j.END};
+  window.__jet={at:x=>{t=x;j.draw(x);c.classList.add('on')},stop:()=>{seen=false},END:j.END,info:j.info};
   c.addEventListener('webglcontextlost',()=>root.classList.add('no3d'));
 }catch(e){root.classList.add('no3d')}
