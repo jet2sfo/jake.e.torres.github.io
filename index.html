@@ -98,7 +98,7 @@ nav a:hover,nav a[aria-current]{box-shadow:inset 0 -3px var(--red)}
 #v-experience ul{margin:14px 0 0;padding:0;list-style:none}#v-experience li{padding:5px 0 5px 20px;position:relative;color:#d9d8de}#v-experience li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:2px;background:var(--red)}
 .role ul{columns:2 260px;column-gap:40px}.role li,.course li{break-inside:avoid}
 .school{grid-template-columns:clamp(130px,17vw,220px) minmax(0,1fr);align-items:center}.school>img{width:100%;height:auto;aspect-ratio:1}.school h2{font-size:clamp(28px,4.5vw,58px)}.school p{color:var(--red);font-size:clamp(20px,2.9vw,38px);font-weight:600;line-height:1.2;margin-top:12px}
-.job{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:14px;gap:14px;min-height:clamp(230px,25vw,340px)}.job>div:first-child{padding:16px 8px 16px clamp(8px,2.4vw,36px)}.job h2{font-size:clamp(22px,2.7vw,36px)}.job p{color:var(--red);font-size:18px;margin-top:8px}.job p.when{color:#d9d8de;margin-top:2px}.job ul{columns:auto}.job .blank{align-self:stretch;border-radius:10px;background:#0a0a0c}.sub{margin-top:clamp(40px,5vw,64px)}.big{font-size:clamp(34px,5vw,52px)}.tba{color:#8b8991}
+.job{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;padding:14px;gap:14px;min-height:clamp(230px,25vw,340px)}.job>div:first-child{padding:16px 8px 16px clamp(8px,2.4vw,36px)}.job h2{font-size:clamp(22px,2.7vw,36px)}.job p{color:var(--red);font-size:18px;margin-top:8px}.job p.when{color:#d9d8de;margin-top:2px}.job ul{columns:auto}.blank.logo>img{object-fit:contain;padding:16px}.job .blank{align-self:stretch;border-radius:10px;background:#0a0a0c}.job .blank.logo{background:#fff}.sub{margin-top:clamp(40px,5vw,64px)}.big{font-size:clamp(34px,5vw,52px)}.tba{color:#8b8991}
 .skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,4.5vw,64px);align-items:center}.skills>img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:22px}
 .courses{columns:3 260px;column-gap:clamp(28px,4vw,56px);margin-top:26px}.course{break-inside:avoid;padding-bottom:28px}
@@ -341,20 +341,20 @@ const projects=[
 ];
 // EXPERIENCE: shown top to bottom in this order. image is the picture on the right. Put each bullet point in quotes inside points:[ ].
 const roles=[
-  {title:'President',org:'Formula SAE',dates:'May 2026 - May 2027',image:'',points:[]},
-  {title:'Engineering Intern',org:'R3 Motorsports',dates:'June 2026 - August 2026',image:'',points:[]},
+  {title:'President',org:'Formula SAE',dates:'May 2026 - May 2027',image:'lions_motorsport_logo.png',logo:true,points:[]},
+  {title:'Engineering Intern',org:'R3 Motorsports',dates:'June 2026 - August 2026',image:'r3_ferrari_challenge.jpg',points:[]},
   {title:'Aerodynamics Team Lead',org:'Formula SAE',dates:'August 2024 - May 2025',image:'',points:[]}
 ];
 // ===== END OF EDIT PART =====
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const img=(src,alt)=>`<img src="${esc(src)}" alt="${esc(alt)}">`;
 // A picture that cannot be found is removed instead of showing a broken icon.
-addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;console.warn('Image not found:',t.getAttribute('src'));const l=t.closest('.shots a');l?l.remove():t.remove()},true);
+addEventListener('error',e=>{const t=e.target;if(t.tagName!=='IMG')return;console.warn('Image not found:',t.getAttribute('src'));const l=t.closest('.shots a');if(l)return l.remove();const b=t.parentElement;t.remove();if(b.matches('.blank')){b.classList.remove('logo');b.textContent='Image'}},true);
 if(site.photo)$('photo').innerHTML=img(site.photo,'Jake E. Torres');
 if(site.resume)$('cv').innerHTML=`<a class="sheet blank" href="${esc(site.resume)}" target="_blank" rel="noopener" aria-label="Open resume PDF"><span>Open resume</span><iframe src="${esc(site.resume)}#toolbar=0&navpanes=0&view=FitH" title="First page of resume" tabindex="-1" loading="lazy"></iframe></a>`;
 $('ways').innerHTML=[['LinkedIn',site.linkedin,site.linkedin],['Email',site.email,'mailto:'+site.email],['LMU email',site.schoolEmail,'mailto:'+site.schoolEmail]].map(([n,v,h])=>v?`<a class="way" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><h2>${n}</h2><p>${esc(v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</p></a>`:`<div class="way"><h2>${n}</h2><p>Coming soon</p></div>`).join('');
 $('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
-$('roles').innerHTML=roles.map(o=>`<article class="role job"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}${o.points.length?`<ul>${o.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div><div class="blank">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div></article>`).join('');
+$('roles').innerHTML=roles.map(o=>`<article class="role job"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}${o.points.length?`<ul>${o.points.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}</div><div class="blank${o.logo?' logo':''}">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div></article>`).join('');
 const show=first=>{
   const k=location.hash.slice(1),i=projects.findIndex(p=>p.id===k),v=i>=0?'project':['experience','projects','contact'].includes(k)?k:'home';
   if(i>=0){const p=projects[i],n=projects[(i+1)%projects.length],facts=Object.entries(p.facts),steps=p.sections||Object.entries(p.steps),tba=v=>Array.isArray(v)?`<ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<p>'+(v?esc(v):'<span class="tba">To be added</span>')+'</p>',one=v=>v?esc(v):'<span class="tba">To be added</span>';
