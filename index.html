@@ -372,7 +372,7 @@ const roles=[
     'Performed vehicle inspections and maintenance to ensure system reliability and race readiness.'
    ]},
   {id:'aerodynamics-lead',title:'Aerodynamics Team Lead',org:'Formula SAE',team:'Lions Motorsport FSAE, Loyola Marymount University',
-   dates:'August 2024 - May 2025',image:'',points:[]}
+   dates:'August 2024 - May 2025',image:'aero_lead_cfd.jpg',full:true,points:[]}
 ];
 // ===== END OF EDIT PART =====
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -384,7 +384,7 @@ if(site.resume)$('cv').innerHTML=`<a class="sheet blank" href="${esc(site.resume
 $('ways').innerHTML=[['LinkedIn',site.linkedin,site.linkedin,'icon_linkedin.svg'],['Gmail',site.email,'mailto:'+site.email,'icon_gmail.svg'],['Outlook',site.schoolEmail,'mailto:'+site.schoolEmail,'icon_outlook.svg']].map(([n,v,h,ic])=>v?`<a class="way" href="${esc(h)}"${h.startsWith('http')?' target="_blank" rel="noopener"':''}><img src="${ic}" alt=""><h2>${n}</h2><p>${esc(v.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''))}</p></a>`:`<div class="way"><h2>${n}</h2><p>Coming soon</p></div>`).join('');
 const photo=p=>/\.jpe?g$/i.test(p.cover)?' photo full':'';
 $('cards').innerHTML=projects.map(p=>`<a class="card" href="#${p.id}"><h2>${esc(p.name)}</h2><span class="blank${photo(p)}">${p.cover?img(p.cover,p.name):'Image'}</span></a>`).join('');
-const shot=o=>`<div class="blank${o.logo?' logo':' photo'}">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div>`;
+const shot=o=>`<div class="blank${o.logo?' logo':' photo'}${o.full?' full':''}">${o.image?img(o.image,o.title+', '+o.org):'Image'}</div>`;
 $('roles').innerHTML=roles.map(o=>`<a class="role job" href="#${o.id}"><div><h2>${esc(o.title)}</h2><p>${esc(o.org)}</p>${o.dates?`<p class="when">${esc(o.dates)}</p>`:''}<span class="open">Read more</span></div>${shot(o)}</a>`).join('');
 const show=first=>{
   const k=location.hash.slice(1),i=projects.findIndex(p=>p.id===k),e=roles.findIndex(o=>o.id===k),v=i>=0||e>=0?'project':['experience','projects','contact'].includes(k)?k:'home';
